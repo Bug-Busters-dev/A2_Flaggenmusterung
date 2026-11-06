@@ -4,6 +4,7 @@ use std::any::type_name;
 use std::io::Cursor;
 mod outline;
 mod similarity;
+mod similarity_brute_force;
 
 fn main() {
     let img1: image::DynamicImage = image::open("./flaggen/Deutschland.png").unwrap();
@@ -15,6 +16,7 @@ fn main() {
     outline1.save("./out/Deutschland_outline1.png").unwrap();
     outline2.save("./out/Deutschland_outline2.png").unwrap();
 
-    let hausdorff_distance = similarity::pth_order_mean_hausdorff(&outline1, &outline2, 2.0);
+    let hausdorff_distance =
+        similarity_brute_force::pth_order_mean_hausdorff(&outline1, &outline2, 2.0);
     println!("Hausdorff distance: {}", hausdorff_distance);
 }

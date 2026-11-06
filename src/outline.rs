@@ -1,9 +1,10 @@
 use image::{DynamicImage, GenericImage, GenericImageView};
 
-pub fn generate_outline(image: &DynamicImage) -> DynamicImage {
+/// Generates an outline of the given image.
+pub fn generate_outline(image: &DynamicImage) -> Vec<(u32, u32)> {
     let (width, height) = image.dimensions();
-    let mut outline_image = DynamicImage::new_rgba8(width, height);
 
+    let mut outline_points = Vec::new();
     for y in 0..height {
         for x in 0..width {
             let pixel = image.get_pixel(x, y);
@@ -17,16 +18,14 @@ pub fn generate_outline(image: &DynamicImage) -> DynamicImage {
                     let neighbor_rgba = neighbor_pixel.0;
                     if rgba != neighbor_rgba {
                         // Set the outline pixel to black with full opacity
-                        outline_image.put_pixel(x, y, image::Rgba([0, 0, 0, 255]));
+                        outline_points.push((x, y));
+
                         break;
-                    } else if !rgba[3] == 0 {
-                        // Set the outline pixel to white with full opacity
-                        outline_image.put_pixel(x, y, image::Rgba([255, 255, 255, 255]));
                     }
                 }
             }
         }
     }
 
-    outline_image
+    outline_points
 }
