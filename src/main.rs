@@ -4,8 +4,8 @@ mod outline;
 mod similarity;
 mod similarity_brute_force;
 
-const COUNTRY1: &str = "Spanien";
-const COUNTRY2: &str = "Ecuador";
+const COUNTRY1: &str = "Burkina Faso";
+const COUNTRY2: &str = "Botswana";
 
 static START_TIME: LazyLock<std::time::Instant> = LazyLock::new(std::time::Instant::now);
 

@@ -13,6 +13,16 @@
   ),
 )
 
+#let flag-overlay(base, outline) = box(
+  width: 200pt,
+)[
+  #image(base, width: 200pt)
+  #place(
+    top + left,
+    image(outline, width: 200pt)
+  )
+]
+
 = Lösungsidee
 Als Hauptkriterien für die Ähnlichkeit von zwei Flaggen haben wir Form und Farbe ausgemacht. Für den vergleich verwenden wir drei Algorithmen mit unterschiedlichen Gewichtungen
 für das Endergebnis.
@@ -34,81 +44,65 @@ $
 Diese Metrik gibt bessere Auskunft über die tatsächliche geometrische Ähnlichkeit von zwei Flaggen, da Flaggen mit Ähnlichen Formen meist Ähnliche Konturen haben. 
 Die Metrik kan aber keine Kongruenz von Formen in den Flaggen erkennen. 
 Beispielsweise haben die Flaggen von Burkina Faso und Botswana ähnliche Konturen, und ihre geometrische Ähnlichkeit kann von der Metrik erkannt werden:
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("flaggen/Burkina Faso.png", width: 200pt),
-        image("out/Burkina Faso_outline.png", width: 200pt),
+#align(center)[
+  #grid(
+    columns: 2,
+    gutter: 8pt,
+
+    figure(
+      flag-overlay(
+        "flaggen/Burkina Faso.png",
+        "out/Burkina Faso_outline.png",
+      ),
+      caption: [Burkina Faso],
     ),
-    caption: [Burkina Faso]
-  ),
-  figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("out/Burkina Faso_outline.png", width: 200pt),
-        image("out/Botswana_outline.png", width: 200pt),
+
+    figure(
+      flag-overlay(
+        "out/Burkina Faso_outline.png",
+        "out/Botswana_outline.png",
+      ),
+      caption: [Vergleich der Outlines],
     ),
-    caption: [Burkina Faso]
-  ),
-  figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("flaggen/Botswana.png", width: 200pt),
-        image("out/Botswana_outline.png", width: 200pt),
+
+    figure(
+      flag-overlay(
+        "flaggen/Botswana.png",
+        "out/Botswana_outline.png",
+      ),
+      caption: [Botswana],
     ),
-    caption: [Botswana]
   )
-)
+]
 #pagebreak()
 Für Flaggen wie die der Niederlande und Frankreich, bestehen beide aus Rechtecken mit jeweils anderen Ausrichtungen. Unsere Metrik kann diese Ähnlichkeit nicht erkennen, wir definieren 
 die geometrische Ähnlcihkeit ausschließlich über Konturen:
 
 #grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
+  columns: (200pt, 200pt),
+  gutter: 8pt,
+
   figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("flaggen/Burkina Faso.png", width: 200pt),
-        image("out/Burkina Faso_outline.png", width: 200pt),
+    flag-overlay(
+      "flaggen/Niederlande.png",
+      "out/Niederlande_outline.png",
     ),
-    caption: [Burkina Faso]
+    caption: [Niederlande],
   ),
+
   figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("out/Burkina Faso_outline.png", width: 200pt),
-        image("out/Botswana_outline.png", width: 200pt),
+    flag-overlay(
+      "out/Frankreich_outline.png",
+      "out/Niederlande_outline.png",
     ),
-    caption: [Burkina Faso]
+    caption: [Vergleich der Outlines],
   ),
+
   figure(
-    stack(
-        dir: ttb,
-        spacing: 0pt,
-        image("flaggen/Botswana.png", width: 200pt),
-        image("out/Botswana_outline.png", width: 200pt),
+    flag-overlay(
+      "flaggen/Frankreich.png",
+      "out/Frankreich_outline.png",
     ),
-    caption: [Botswana]
-  )
-)
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  figure(
-    image("flaggen/Niederlande.png", width: 130%),
-    caption: [Niederlande]
+    caption: [Frankreich],
   ),
-  figure(
-    image("flaggen/Frankreich.png", width: 130%),
-    caption: [Frankreich]
-  )
 )
