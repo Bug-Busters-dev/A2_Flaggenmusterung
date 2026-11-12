@@ -106,3 +106,6 @@ die geometrische Ähnlcihkeit ausschließlich über Konturen:
     caption: [Frankreich],
   ),
 )
+
+== Farbvergleich
+Um die farbliche Ähnlichkeit zweier Flaggen zu vergleichen verwenden wir zwei verschiedene Metriken. Die erste 
