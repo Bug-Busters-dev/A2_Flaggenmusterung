@@ -46,7 +46,7 @@ Die Metrik kan aber keine Kongruenz von Formen in den Flaggen erkennen.
 Beispielsweise haben die Flaggen von Burkina Faso und Botswana ähnliche Konturen, und ihre geometrische Ähnlichkeit kann von der Metrik erkannt werden:
 #align(center)[
   #grid(
-    columns: 2,
+    columns: 3,
     gutter: 8pt,
 
     figure(
@@ -79,7 +79,7 @@ Für Flaggen wie die der Niederlande und Frankreich, bestehen beide aus Rechteck
 die geometrische Ähnlcihkeit ausschließlich über Konturen:
 
 #grid(
-  columns: (200pt, 200pt),
+  columns: 3,
   gutter: 8pt,
 
   figure(
