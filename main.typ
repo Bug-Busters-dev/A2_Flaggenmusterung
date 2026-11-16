@@ -108,4 +108,15 @@ die geometrische Ähnlcihkeit ausschließlich über Konturen:
 )
 
 == Farbvergleich
-Um die farbliche Ähnlichkeit zweier Flaggen zu vergleichen verwenden wir zwei verschiedene Metriken. Die erste 
+Um die farbliche Ähnlichkeit zweier Flaggen zu vergleichen verwenden wir zwei verschiedene Metriken. Die erste vergleicht nur Anteile von Farben in den Flaggen, 
+ohne deren geometrische Ähnlichkeit einzuberechnen. Die zweite ist dann vorallem für diese gedacht.
+=== Farbanteilmetrik
+Für diese Metrik werden zunächst jeweils alle Farben beider Flaggen zusammen mit ihren Quantitativen Anteilen in eine Liste sortiert.
+Anschließend wird für jede Farbe in der einen Liste, die jeweils nächste in der Liste der anderen Flagge gesucht, und deren Farbdistanz 
+mittels euklidischer Distanz im 4d Kanalraum berechnet. 
+Diese Distanzen werden dann, gewichtet mit den jeweiligen Quantitativen Farbanteilen, aufsummiert und gemittelt.
+Für ein solches Farbpaar wird jeweils von beiden partnern der jeweils kleinere Abgezogen um keine Quantitätsinformationen zu verlieren.
+Durch diese Metrik lassen sich die tatsächlichen Farben und ihre Anteile verleichen.
+=== Geometrische Farbähnlichkeit
+Um die geometrische Farbähnlichkeit zu bestimmen, werden beide Flaggen Pixel by Pixel verglichen, für beide Pixel wird die euklidische Distanz 
+berechnet. Das Mittel aus diesen Distanzen ergibt die geeometrische-farbliche Distanz. Diese Metrik funktioniert, da Flaggen die Ähnliche Farben an den selbem Stellen haben eine niedrigere Distanz als solche haben, welche zwar ähnlcihe Farben, aber an anderen Flaggenstellen haben.
