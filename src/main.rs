@@ -1,8 +1,7 @@
-use image;
 use std::sync::LazyLock;
+mod color_similarity;
 mod outline;
-mod similarity;
-mod similarity_brute_force;
+mod shape_similarity;
 
 const COUNTRY1: &str = "Burkina Faso";
 const COUNTRY2: &str = "Botswana";
@@ -26,9 +25,14 @@ fn main() {
     image2
         .save(&format!("./out/{}_outline.png", COUNTRY2))
         .unwrap();
-
-    let hausdorff_distance =
-        similarity_brute_force::pth_order_mean_hausdorff(&outline1, &outline2, 2.0);
-    println!("Hausdorff distance: {}", hausdorff_distance);
+    let shape_similarity = shape_similarity::pth_order_mean_hausdorff(&outline1, &outline2, 2.0);
+    let cppc = color_similarity::cppc_similarity(&image1, &image2);
+    let color_proportion_similarity =
+        color_similarity::color_proportions_similarity(&image1, &image2);
+    let score = shape_similarity * 0.5 + cppc * 0.3 + color_proportion_similarity * 0.2;
+    println!(
+        "Shape similarity: {:.4}, Color similarity: {:.4}, Color proportion similarity: {:.4}, Overall score: {:.4}",
+        shape_similarity, cppc, color_proportion_similarity, score
+    );
     println!("Execution time: {:?}", START_TIME.elapsed());
 }

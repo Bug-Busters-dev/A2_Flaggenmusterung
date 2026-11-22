@@ -1,5 +1,5 @@
 #import "@preview/algorithmic:1.0.5"
-#import "template_official.typ": conf
+#import "template.typ": conf
 #import "@preview/cetz:0.4.2"
 
 #import algorithmic: algorithm
@@ -16,10 +16,10 @@
 #let flag-overlay(base, outline) = box(
   width: 200pt,
 )[
-  #image(base, width: 200pt)
+  #image("../" + base, width: 200pt)
   #place(
     top + left,
-    image(outline, width: 200pt)
+    image("../" + outline, width: 200pt)
   )
 ]
 
