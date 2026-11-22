@@ -1,8 +1,8 @@
 // \Delta^p(A, B) = \left( \frac{1}{|X|} \sum_{x \in X} |d(x, A) - d(x, B)|^p \right)^{1/p}
 // A, B \subset X, p >= 1
 pub(crate) fn pth_order_mean_hausdorff(
-    image1: &Vec<(u32, u32)>,
-    image2: &Vec<(u32, u32)>,
+    image1: &[(u32, u32)],
+    image2: &[(u32, u32)],
     p: f64,
 ) -> f64 {
     let mut sum = 0.0;
@@ -37,7 +37,7 @@ fn euklidean_distance(a: (u32, u32), b: (u32, u32)) -> f64 {
     dx * dx + dy * dy
 }
 
-fn distance_to_set(x: (u32, u32), a: &Vec<(u32, u32)>) -> f64 {
+fn distance_to_set(x: (u32, u32), a: &[(u32, u32)]) -> f64 {
     if a.is_empty() {
         return f64::INFINITY;
     }
@@ -45,6 +45,9 @@ fn distance_to_set(x: (u32, u32), a: &Vec<(u32, u32)>) -> f64 {
     let mut min_distance = f64::MAX;
     for pixel in a.iter() {
         let d = euklidean_distance((x.0, x.1), (pixel.0, pixel.1));
+        if d == 0.0 {
+            return 0.0;
+        }
         if d < min_distance {
             min_distance = d;
         }

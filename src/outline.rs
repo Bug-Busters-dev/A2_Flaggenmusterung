@@ -29,11 +29,7 @@ pub fn generate_outline(image: &DynamicImage) -> Vec<(u32, u32)> {
     outline_points
 }
 
-pub(crate) fn image_from_outline(
-    outline: &Vec<(u32, u32)>,
-    width: u32,
-    height: u32,
-) -> DynamicImage {
+pub(crate) fn image_from_outline(outline: &[(u32, u32)], width: u32, height: u32) -> DynamicImage {
     let mut image = DynamicImage::new_rgba8(width, height);
     for (x, y) in outline.iter() {
         image.put_pixel(*x, *y, image::Rgba([0, 0, 0, 255]));
