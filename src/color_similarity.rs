@@ -34,9 +34,8 @@ pub(crate) fn cppc_similarity(image1: &image::DynamicImage, image2: &image::Dyna
     total_distance / count as f64
 }
 
-/// Collects all distinct colors of an image together with their share
-/// (0.0..=1.0) of all pixels. Sorted by share (descending), ties broken by
-/// color value, so the result is deterministic.
+// Collects all distinct colors of an image together with their share
+// (0.0..=1.0) of all pixels. Sorted by share (descending)
 fn color_histogram(image: &image::DynamicImage) -> Vec<([u8; 4], f64)> {
     let (width, height) = image.dimensions();
     let total = width as f64 * height as f64;
@@ -62,10 +61,10 @@ fn color_histogram(image: &image::DynamicImage) -> Vec<([u8; 4], f64)> {
     histogram
 }
 
-/// Greedy color matching:
-/// for each color of image1 take the nearest remaining color of image2,
-/// remove the matched amount from both and add distance * amount to the total.
-/// Result: weighted average color distance (0.0 = identical color distribution).
+// Greedy color matching:
+// for each color of image1 take the nearest remaining color of image2,
+// remove the matched amount from both and add distance * amount to the total.
+// Result: weighted average color distance (0.0 = identical color distribution).
 pub(crate) fn color_proportions_similarity(
     image1: &image::DynamicImage,
     image2: &image::DynamicImage,
