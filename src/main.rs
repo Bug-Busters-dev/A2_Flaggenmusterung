@@ -134,8 +134,8 @@ fn print_pairs(flags: &[Flag]) {
 
 fn original_comparison() -> Result<(), Box<dyn Error>> {
     let start = Instant::now();
-    let first = Flag::load(Path::new("flaggen/Burkina Faso.png"))?;
-    let second = Flag::load(Path::new("flaggen/Botswana.png"))?;
+    let first = Flag::load(Path::new("flaggen/Monaco.png"))?;
+    let second = Flag::load(Path::new("flaggen/Indonesien.png"))?;
     for flag in [&first, &second] {
         flag.outline_image
             .save(format!("./out/{}_outline.png", flag.name))?;
